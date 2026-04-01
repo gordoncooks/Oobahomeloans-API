@@ -9,6 +9,36 @@ This document covers each calculator endpoint in detail, including parameters, v
 | `requests` | Third-party (>=2.33.1) | Sending HTTP POST requests to the Ooba API |
 | `json` | Python standard library | Parsing double-encoded JSON responses |
 | `datetime` | Python standard library | Date format validation and range checking |
+| `time` | Python standard library | Measuring execution time via the `timer_dec` decorator |
+
+---
+
+## Utilities
+
+### timer_dec
+
+A decorator applied to all calculator functions that measures and prints the execution time of each call.
+
+```python
+@timer_dec
+def BondRepaymentCalculator(...):
+    ...
+```
+
+**Console output example:**
+
+```
+BondRepaymentCalculator time : 0.3521 seconds
+```
+
+### returnApiAsDict
+
+A helper function used internally by all calculator functions. It sends a POST request to the Ooba API and returns the parsed response as a Python dictionary. The API returns double-encoded JSON so the response is parsed twice.
+
+```python
+def returnApiAsDict(payload: dict) -> dict:
+    ...
+```
 
 ---
 

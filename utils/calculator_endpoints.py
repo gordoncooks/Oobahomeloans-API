@@ -1,15 +1,28 @@
 import requests
 import json
+import time
 from datetime import datetime
 
 URL = 'https://www.ooba.co.za/wp/wp-admin/admin-ajax.php'
 
+# Decorator to time the execution of functions
+def timer_dec(base_fn):
+    def enhanced_fn(*args, **kwargs):
+        start_time = time.time()
+        result = base_fn(*args, **kwargs)
+        end_time = time.time()
+        print(f"\n{base_fn.__name__} time : {end_time - start_time} seconds")
+        return result
+    return enhanced_fn
+
+# Helper function to send post requests and return data as a dictionary
 def returnApiAsDict(payload : dict, URL = URL):
     """Send post requstes and return raw json data (string formate) and returns data in dictionary"""
     response = requests.post(URL, data=payload)
     data : dict = json.loads(response.json())
     return data
 
+@timer_dec
 def BondAffordabilityCalculator(grossMonthlyIncome: int, nettMonthlyIncome: int, totalMonthlyExpenses: int, yearsToRepay: int, interestRate: float):
     """Calculate the home loan you qualify for and how much you can expect to pay monthly on your bond repayments."""
     # validate data
@@ -40,7 +53,8 @@ def BondAffordabilityCalculator(grossMonthlyIncome: int, nettMonthlyIncome: int,
     data = returnApiAsDict(payload)
 
     return data
-    
+
+@timer_dec
 def BondRepaymentCalculator(purchasePrice : int, deposit : int, yearsToRepay : int, interestRate : float):
     '''Insert your property purchase price to calculate your total monthly bond repayments.'''
 
@@ -69,6 +83,7 @@ def BondRepaymentCalculator(purchasePrice : int, deposit : int, yearsToRepay : i
 
     return data
 
+@timer_dec
 def TransferCostCalculator(purchasePrice : int, loanAmount : int, naturalOfStatus : str, sellerRegisteredForVAT : bool, statusOfPurchase : str):
     '''Calculate your bond registration and property transfer costs.'''
 
@@ -101,6 +116,7 @@ def TransferCostCalculator(purchasePrice : int, loanAmount : int, naturalOfStatu
 
     return data
 
+@timer_dec
 def ExtraPaymentsCalculator(currentBondDebt : int, monthlyRepayment : int, onceOffPayment : int, recurringOverpayment : int, remainingBondTerm : int, annualInterestRate : float):
     '''Calculate your savings on your total home loan cost by paying a little extra into your bond.'''
 
@@ -138,6 +154,7 @@ def ExtraPaymentsCalculator(currentBondDebt : int, monthlyRepayment : int, onceO
 
     return data
 
+@timer_dec
 def DepositSavingsCalculator(propertyValue: int, depositRequiredPercentage: float, currentSavings: int, dateDepositRequired: str, savingsInterestRate: float):
     '''Calculate how much you need to save and for how long, in order to pay a deposit on your dream home.'''
 
@@ -196,6 +213,7 @@ def DepositSavingsCalculator(propertyValue: int, depositRequiredPercentage: floa
 
     return data
 
+@timer_dec
 def AmortisationCalculator(totalLoanAmount : int, interestRate : float, fixedInterestRate : float, totalMonthsOfLoan : int, totalMonthsOfFixedTerm : int):
     '''Calculate what percentage of your payment goes towards paying off your bond and what percentage goes towards interest.'''
 

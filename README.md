@@ -28,7 +28,7 @@ oobahomeloans-api/
 | `requests` | >=2.33.1 | Runtime |
 
 > `requests` is a third-party package and is not built into Python. It is installed automatically via `uv sync`.
-> `datetime` and `json` are part of the Python standard library and require no installation.
+> `datetime`, `json`, and `time` are part of the Python standard library and require no installation.
 
 ## Installation
 
@@ -58,7 +58,7 @@ print(result)
 | `DepositSavingsCalculator` | Calculate how much to save for a deposit |
 | `AmortisationCalculator` | Calculate interest vs principal breakdown per month |
 
-See [Documentation.md](Documentation.md) for full details on each function.
+See [DOCUMENTATION.md](DOCUMENTATION.md) for full details on each function.
 
 ## Running
 
@@ -68,6 +68,7 @@ uv run main.py
 
 ## Notes
 
+- All functions are decorated with `@timer_dec` which prints the execution time of each call to the console
 - All functions return a dictionary by default
 - All functions validate inputs and raise a `ValueError` for invalid data
 - Dates must be in `YYYY-MM-DD` format with zero-padded months and days
