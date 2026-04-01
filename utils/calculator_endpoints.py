@@ -35,8 +35,8 @@ def BondAffordabilityCalculator(grossMonthlyIncome: int, nettMonthlyIncome: int,
     if totalMonthlyExpenses < 0:
         raise ValueError(f"Invalid totalMonthlyExpenses '{totalMonthlyExpenses}'. Must be greater than 0.")
     
-    if yearsToRepay < 0:
-        raise ValueError(f"Invalid yearsToRepay '{yearsToRepay}'. Must be greater than 0.")
+    if yearsToRepay not in [5, 10, 15, 20, 25, 30]:
+        raise ValueError(f"Invalid yearsToRepay '{yearsToRepay}'. Must be one of [5, 10, 15, 20, 25, 30].")
     
     if interestRate < 0:
         raise ValueError(f"Invalid interestRate '{interestRate}'. Must be greater than 0.")
