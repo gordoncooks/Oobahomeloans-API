@@ -122,7 +122,7 @@ Insert your property purchase price to calculate your total monthly bond repayme
 
 - `purchasePrice` must be greater than or equal to 0
 - `deposit` must be greater than or equal to 0
-- `yearsToRepay` must be between 1 and 30
+- `yearsToRepay` must be one of: `5`, `10`, `15`, `20`, `25`, `30`
 - `interestRate` must be greater than or equal to 0
 
 ### Example Call
