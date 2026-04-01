@@ -58,7 +58,7 @@ print(result)
 | `DepositSavingsCalculator` | Calculate how much to save for a deposit |
 | `AmortisationCalculator` | Calculate interest vs principal breakdown per month |
 
-See [DOCUMENTATION.md](DOCUMENTATION.md) for full details on each function.
+See [Documentation.md](Documentation.md) for full details on each function.
 
 ## Running
 
